@@ -60,6 +60,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                     .replace(R.id.fragmentContainer, HomeFragment())
                     .commit()
             }
+            R.id.nav_search -> {
+                supportFragmentManager.beginTransaction()
+                    .replace(R.id.fragmentContainer, SearchFragment())
+                    .commit()
+            }
         }
         drawerLayout.closeDrawer(GravityCompat.START)
         return true

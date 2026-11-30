@@ -2,4 +2,6 @@
     <string name="app_name">CitationApp</string>
     <string name="navigation_drawer_open">Ouvrir le menu</string>
     <string name="navigation_drawer_close">Fermer le menu</string>
+    <string name="menu_home">Accueil</string>
+    <string name="menu_search">Recherche</string>
 </resources>
