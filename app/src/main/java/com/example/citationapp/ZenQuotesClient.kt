@@ -25,6 +25,7 @@ data class Quote(
 object ZenQuotesClient {
 
     private const val RANDOM_QUOTE_URL = "https://dummyjson.com/quotes/random"
+    //pour ne pas bloquer l'écran
     private val executor = Executors.newSingleThreadExecutor()
     private val mainHandler = Handler(Looper.getMainLooper())
 
@@ -42,9 +43,9 @@ object ZenQuotesClient {
     }
 
     private fun fetchQuote(
-        endpointUrl: String,
-        callback: QuoteCallback,
-        redirectCount: Int = 0
+        endpointUrl: String,// L'adresse internet à appeler
+        callback: QuoteCallback,// a qui donner la répose
+        redirectCount: Int = 0 // Combien de fois on a été redirigé (commence à 0)
     ) {
         executor.execute {
             if (redirectCount > 5) {
@@ -52,32 +53,45 @@ object ZenQuotesClient {
                 return@execute
             }
 
+            // Une boîte vide pour la connexion (null = rien dedans pour l'instant)
             var connection: HttpURLConnection? = null
             try {
                 val url = URL(endpointUrl)
+                //on ouvre la connexion au site puis on regle les opions
                 connection = (url.openConnection() as HttpURLConnection).apply {
+                    //lire
                     requestMethod = "GET"
+                    // on suit pas les redirections  tt seul on le fait nous mm
                     instanceFollowRedirects = false
+                    //reponds moi en json
                     setRequestProperty("Accept", "application/json")
+                    // attandre 20sec pour se connecter
                     connectTimeout = 20000
+                    // pour recvoir la reponse
                     readTimeout = 20000
                 }
 
                 val responseCode = connection.responseCode
+                //les codes la pour dire que je suis a une autre adreese
                 if (responseCode in listOf(301, 302, 307, 308)) {
+                    // recuperer le nouvelle adresse
                     val location = connection.getHeaderField("Location")
+                    //on ferme la connection actuelle
                     connection.disconnect()
                     if (!location.isNullOrBlank()) {
+                        //on construit l'adresse complète
                         val nextUrl = URL(url, location).toString()
+                        //on recommence
                         fetchQuote(nextUrl, callback, redirectCount + 1)
                     } else {
+                        //pas de nouvelle adresse
                         mainHandler.post {
                             callback.onError("Redirection HTTP $responseCode sans Location.")
                         }
                     }
                     return@execute
                 }
-
+                // ca veut dire 200
                 if (responseCode == HttpURLConnection.HTTP_OK) {
                     val response = BufferedReader(
                         InputStreamReader(connection.inputStream, Charsets.UTF_8)
