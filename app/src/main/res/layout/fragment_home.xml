@@ -2,6 +2,7 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="@color/background"
     android:gravity="center"
     android:orientation="vertical"
     android:padding="24dp">
@@ -10,18 +11,21 @@
         android:id="@+id/tvQuote"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
         android:text="Chargement de la citation..."
-        android:textSize="18sp"
         android:textAlignment="center"
-        android:layout_marginBottom="16dp"/>
+        android:textColor="@color/text_primary"
+        android:textSize="18sp"
+        android:textStyle="bold" />
 
     <TextView
         android:id="@+id/tvAuthor"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:text=""
+        android:textAlignment="center"
+        android:textColor="@color/text_secondary"
         android:textSize="14sp"
-        android:textStyle="italic"
-        android:textAlignment="center"/>
+        android:textStyle="italic" />
 
 </LinearLayout>

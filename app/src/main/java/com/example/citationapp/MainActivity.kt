@@ -1,78 +1,85 @@
 package com.example.citationapp
 
+import Quote
+import ZenQuotesClient
 import android.os.Bundle
-import android.view.MenuItem
-import androidx.activity.OnBackPressedCallback
-import androidx.appcompat.app.ActionBarDrawerToggle
-import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.Toolbar
-import androidx.core.view.GravityCompat
-import androidx.drawerlayout.widget.DrawerLayout
-import com.google.android.material.navigation.NavigationView
-import java.io.File
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.compose.runtime.*
+import com.example.citationapp.ui.screens.LoadingScreen
+import com.example.citationapp.ui.screens.ErrorScreen
+import com.example.citationapp.ui.theme.CitationAppTheme
+import com.example.citationapp.ui.screens.MainScreen
 
-class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
-
-    private lateinit var drawerLayout: DrawerLayout
+class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
 
-        val toolbar = findViewById<Toolbar>(R.id.toolbar)
-        setSupportActionBar(toolbar)
+        setContent {
+            CitationAppTheme {
 
-        drawerLayout = findViewById(R.id.drawerLayout)
-        val navView = findViewById<NavigationView>(R.id.navigationView)
-        navView.setNavigationItemSelectedListener(this)
+                var isLoading by remember { mutableStateOf(true) }
+                var errorMessage by remember { mutableStateOf<String?>(null) }
+                var quote by remember { mutableStateOf<Quote?>(null) }
 
-        val toggle = ActionBarDrawerToggle(
-            this, drawerLayout, toolbar,
-            R.string.navigation_drawer_open,
-            R.string.navigation_drawer_close
-        )
-        drawerLayout.addDrawerListener(toggle)
-        toggle.syncState()
+                var requestCount by remember { mutableIntStateOf(0) }
+                var isRefreshing by remember { mutableStateOf(false) }
 
-        if (savedInstanceState == null) {
-            supportFragmentManager.beginTransaction()
-                .replace(R.id.fragmentContainer, HomeFragment())
-                .commit()
-            navView.setCheckedItem(R.id.nav_home)
-        }
 
-        //Vérifier qu'on a toutes les citations.
-        if (!File(filesDir, "Quotes.json").exists()){
-            QuoteCatalog(this).saveAllQuoteInJSON()
-        }
+                LaunchedEffect(requestCount) {
 
-        onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
-            override fun handleOnBackPressed() {
-                if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
-                    drawerLayout.closeDrawer(GravityCompat.START)
-                } else {
-                    isEnabled = false
-                    onBackPressedDispatcher.onBackPressed()
-                    isEnabled = true
+                    isLoading = quote == null
+                    errorMessage = null
+
+                    ZenQuotesClient.getRandomQuote(
+                        object : ZenQuotesClient.ResultCallback<Quote> {
+
+                            override fun onSuccess(result: Quote) {
+                                quote = result
+                                isLoading = false
+                                isRefreshing = false
+                            }
+
+                            override fun onError(result: String) {
+                                errorMessage = result
+                                isLoading = false
+                                isRefreshing = false
+                            }
+                        }
+                    )
+                }
+
+                when {
+                    isLoading -> {
+                        LoadingScreen()
+                    }
+
+                    errorMessage != null -> {
+                        ErrorScreen(
+                            errorMessage = errorMessage ?: "Erreur inconnue",
+                            onRetry = {
+                                requestCount++
+                            }
+                        )
+                    }
+
+                    quote != null -> {
+                        quote?.let { currentQuote ->
+                            MainScreen(
+                                text = currentQuote.text,
+                                author = currentQuote.author,
+                                onNewQuote = {
+                                    if (!isRefreshing) {
+                                        isRefreshing = true
+                                        requestCount++
+                                    }
+                                }
+                            )
+                        }
+                    }
                 }
             }
-        })
-    }
-
-    override fun onNavigationItemSelected(item: MenuItem): Boolean {
-        when (item.itemId) {
-            R.id.nav_home -> {
-                supportFragmentManager.beginTransaction()
-                    .replace(R.id.fragmentContainer, HomeFragment())
-                    .commit()
-            }
-            R.id.nav_search -> {
-                supportFragmentManager.beginTransaction()
-                    .replace(R.id.fragmentContainer, SearchFragment())
-                    .commit()
-            }
         }
-        drawerLayout.closeDrawer(GravityCompat.START)
-        return true
     }
 }
