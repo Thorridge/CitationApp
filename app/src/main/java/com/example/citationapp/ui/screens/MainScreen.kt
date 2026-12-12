@@ -49,10 +49,7 @@ fun MainScreen(
                 }
 
                 1 -> {
-                    Text(
-                        text = "Recherche : bientôt disponible",
-                        modifier = Modifier.align(Alignment.Center)
-                    )
+                    SearchRoute()
                 }
 
                 2 -> {
