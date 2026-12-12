@@ -1,52 +1,60 @@
 package com.example.citationapp
 
+import Quote
+import android.content.Context
+import android.util.Log
+import org.json.JSONArray
+import org.json.JSONObject
+import java.io.File
+import kotlin.collections.mutableListOf
+
 data class CategorizedQuote(
     val text: String,
     val author: String,
     val category: String
 )
 
-object QuoteCatalog {
-    val quotes: List<CategorizedQuote> = listOf(
-        CategorizedQuote(
-            text = "Aimer, ce n'est pas se regarder l'un l'autre, c'est regarder ensemble dans la même direction.",
-            author = "Antoine de Saint-Exupéry",
-            category = "amour"
-        ),
-        CategorizedQuote(
-            text = "L'amour est une lumière qui éclaire même les jours les plus sombres.",
-            author = "Victor Hugo",
-            category = "amour"
-        ),
-        CategorizedQuote(
-            text = "La vie est un livre dont nous tournons les pages sans pouvoir revenir en arrière.",
-            author = "Paul Valéry",
-            category = "metaphores"
-        ),
-        CategorizedQuote(
-            text = "L'esprit est comme un parachute : il ne fonctionne que s'il est ouvert.",
-            author = "Albert Einstein",
-            category = "metaphores"
-        ),
-        CategorizedQuote(
-            text = "Le succès, c'est d'aller d'échec en échec sans perdre son enthousiasme.",
-            author = "Winston Churchill",
-            category = "motivation"
-        ),
-        CategorizedQuote(
-            text = "La seule façon de faire du bon travail est d'aimer ce que vous faites.",
-            author = "Steve Jobs",
-            category = "motivation"
-        ),
-        CategorizedQuote(
-            text = "Connais-toi toi-même.",
-            author = "Socrate",
-            category = "sagesse"
-        ),
-        CategorizedQuote(
-            text = "Le temps est un fleuve qui entraîne tout ce qui naît et tout ce qui meurt.",
-            author = "Marc Aurèle",
-            category = "temps"
-        )
-    )
+// On lira et écrirera si nécessaire toutes les citations contenus dans le fichier JSON
+class QuoteCatalog(private val context: Context){
+
+    private val fileQuotes = File(context.filesDir, "Quotes.json")
+
+    fun saveAllQuoteInJSON(){
+        ZenQuotesClient.getAllQuotes(object : ZenQuotesClient.ResultCallback<List<Quote>>{
+            override fun onSuccess(result: List<Quote>) {
+                val tableau = JSONArray()
+                for (quote in result) {
+                    val obj = JSONObject()
+                    obj.put("quote", quote.text)
+                    obj.put("author", quote.author)
+                    tableau.put(obj)
+                }
+
+                try {
+                    fileQuotes.writeText(tableau.toString(2))
+                    Log.d("QuoteCatalog", "${result.size} citations enregistrées dans ${fileQuotes.path}")
+                } catch (e: Exception) {
+                    Log.e("QuoteCatalog", "Impossible d'écrire le fichier", e)
+                }
+            }
+            override fun onError(errorMessage: String) {
+
+            }
+        })
+    }
+
+    fun loadAllQuotesFromJSON(): List<Quote> {
+        val texte = fileQuotes.readText()
+        val tableau = JSONArray(texte)
+        val liste = mutableListOf<Quote>()
+        for (i in 0 until tableau.length()) {
+            val obj = tableau.getJSONObject(i)
+            val quote = Quote(
+                text = obj.getString("quote"),
+                author = obj.getString("author")
+            )
+            liste.add(quote)
+        }
+        return liste
+    }
 }

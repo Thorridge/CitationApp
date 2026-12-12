@@ -9,6 +9,7 @@ import androidx.appcompat.widget.Toolbar
 import androidx.core.view.GravityCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import com.google.android.material.navigation.NavigationView
+import java.io.File
 
 class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelectedListener {
 
@@ -38,6 +39,11 @@ class MainActivity : AppCompatActivity(), NavigationView.OnNavigationItemSelecte
                 .replace(R.id.fragmentContainer, HomeFragment())
                 .commit()
             navView.setCheckedItem(R.id.nav_home)
+        }
+
+        //Vérifier qu'on a toutes les citations.
+        if (!File(filesDir, "Quotes.json").exists()){
+            QuoteCatalog(this).saveAllQuoteInJSON()
         }
 
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
