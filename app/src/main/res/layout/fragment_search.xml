@@ -17,19 +17,6 @@
             android:textStyle="bold"
             android:layout_marginBottom="12dp" />
 
-        <TextView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="Type de citation"
-            android:textStyle="bold" />
-
-        <Spinner
-            android:id="@+id/spinnerCategory"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="12dp" />
-
         <EditText
             android:id="@+id/etSearchAuthor"
             android:layout_width="match_parent"

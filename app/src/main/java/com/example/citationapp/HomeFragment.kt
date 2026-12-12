@@ -1,5 +1,7 @@
 package com.example.citationapp
 
+import Quote
+import ZenQuotesClient
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -29,7 +31,7 @@ class HomeFragment : Fragment() {
     }
 
     private fun loadQuoteOfTheDay() {
-        ZenQuotesClient.getQuoteOfTheDay(object : ZenQuotesClient.QuoteCallback {
+        ZenQuotesClient.getQuoteOfTheDay(object : ZenQuotesClient.ResultCallback<Quote> {
             override fun onSuccess(quote: Quote) {
                 if (isAdded) { // Vérifie que le fragment est bien affiché à l'écran
                     tvQuote.text = "\"${quote.text}\""
