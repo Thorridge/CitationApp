@@ -1,7 +1,5 @@
 package com.example.citationapp
 
-import Quote
-import ZenQuotesClient
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
