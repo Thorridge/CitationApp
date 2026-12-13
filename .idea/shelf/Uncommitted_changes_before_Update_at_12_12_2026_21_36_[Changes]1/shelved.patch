@@ -1,0 +1,84 @@
+Index: app/src/main/res/layout/fragment_home.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<LinearLayout xmlns:android=\"http://schemas.android.com/apk/res/android\"\r\n    android:layout_width=\"match_parent\"\r\n    android:layout_height=\"match_parent\"\r\n    android:gravity=\"center\"\r\n    android:orientation=\"vertical\"\r\n    android:padding=\"24dp\">\r\n\r\n    <TextView\r\n        android:id=\"@+id/tvQuote\"\r\n        android:layout_width=\"match_parent\"\r\n        android:layout_height=\"wrap_content\"\r\n        android:text=\"Chargement de la citation...\"\r\n        android:textSize=\"18sp\"\r\n        android:textAlignment=\"center\"\r\n        android:layout_marginBottom=\"16dp\"/>\r\n\r\n    <TextView\r\n        android:id=\"@+id/tvAuthor\"\r\n        android:layout_width=\"match_parent\"\r\n        android:layout_height=\"wrap_content\"\r\n        android:text=\"\"\r\n        android:textSize=\"14sp\"\r\n        android:textStyle=\"italic\"\r\n        android:textAlignment=\"center\"/>\r\n\r\n</LinearLayout>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/layout/fragment_home.xml b/app/src/main/res/layout/fragment_home.xml
+--- a/app/src/main/res/layout/fragment_home.xml	(revision d8e9545a1c6c013fdbe8a5c934636956261577ae)
++++ b/app/src/main/res/layout/fragment_home.xml	(date 1796913378750)
+@@ -2,6 +2,7 @@
+ <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+     android:layout_width="match_parent"
+     android:layout_height="match_parent"
++    android:background="@color/background"
+     android:gravity="center"
+     android:orientation="vertical"
+     android:padding="24dp">
+@@ -10,18 +11,21 @@
+         android:id="@+id/tvQuote"
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"
++        android:layout_marginBottom="16dp"
+         android:text="Chargement de la citation..."
+-        android:textSize="18sp"
+         android:textAlignment="center"
+-        android:layout_marginBottom="16dp"/>
++        android:textColor="@color/text_primary"
++        android:textSize="18sp"
++        android:textStyle="bold" />
+ 
+     <TextView
+         android:id="@+id/tvAuthor"
+         android:layout_width="match_parent"
+         android:layout_height="wrap_content"
+         android:text=""
++        android:textAlignment="center"
++        android:textColor="@color/text_secondary"
+         android:textSize="14sp"
+-        android:textStyle="italic"
+-        android:textAlignment="center"/>
++        android:textStyle="italic" />
+ 
+ </LinearLayout>
+\ No newline at end of file
+Index: app/src/main/res/layout/activity_main.xml
+IDEA additional info:
+Subsystem: com.intellij.openapi.diff.impl.patch.BaseRevisionTextPatchEP
+<+><?xml version=\"1.0\" encoding=\"utf-8\"?>\r\n<androidx.drawerlayout.widget.DrawerLayout\r\n    xmlns:android=\"http://schemas.android.com/apk/res/android\"\r\n    xmlns:app=\"http://schemas.android.com/apk/res-auto\"\r\n    xmlns:tools=\"http://schemas.android.com/tools\"\r\n    android:id=\"@+id/drawerLayout\"\r\n    android:layout_width=\"match_parent\"\r\n    android:layout_height=\"match_parent\"\r\n    tools:context=\".MainActivity\">\r\n\r\n    <!-- Contenu principal de l'application (en dessous du menu) -->\r\n    <LinearLayout\r\n        android:layout_width=\"match_parent\"\r\n        android:layout_height=\"match_parent\"\r\n        android:orientation=\"vertical\">\r\n\r\n        <!-- Barre d'outils avec le bouton hamburger -->\r\n        <androidx.appcompat.widget.Toolbar\r\n            android:id=\"@+id/toolbar\"\r\n            android:layout_width=\"match_parent\"\r\n            android:layout_height=\"?attr/actionBarSize\"\r\n            android:background=\"?attr/colorPrimary\"\r\n            android:elevation=\"4dp\"\r\n            android:theme=\"@style/ThemeOverlay.AppCompat.Dark.ActionBar\"\r\n            app:popupTheme=\"@style/ThemeOverlay.AppCompat.Light\" />\r\n\r\n        <!-- Zone dynamique où s'afficheront vos Fragments (HomeFragment, etc.) -->\r\n        <FrameLayout\r\n            android:id=\"@+id/fragmentContainer\"\r\n            android:layout_width=\"match_parent\"\r\n            android:layout_height=\"match_parent\" />\r\n\r\n    </LinearLayout>\r\n\r\n    <!-- Le menu latéral (Navigation Drawer) -->\r\n    <com.google.android.material.navigation.NavigationView\r\n        android:id=\"@+id/navigationView\"\r\n        android:layout_width=\"wrap_content\"\r\n        android:layout_height=\"match_parent\"\r\n        android:layout_gravity=\"start\"\r\n        app:menu=\"@menu/drawer_menu\" />\r\n\r\n</androidx.drawerlayout.widget.DrawerLayout>
+Subsystem: com.intellij.openapi.diff.impl.patch.CharsetEP
+<+>UTF-8
+===================================================================
+diff --git a/app/src/main/res/layout/activity_main.xml b/app/src/main/res/layout/activity_main.xml
+--- a/app/src/main/res/layout/activity_main.xml	(revision d8e9545a1c6c013fdbe8a5c934636956261577ae)
++++ b/app/src/main/res/layout/activity_main.xml	(date 1796913830835)
+@@ -19,7 +19,7 @@
+             android:id="@+id/toolbar"
+             android:layout_width="match_parent"
+             android:layout_height="?attr/actionBarSize"
+-            android:background="?attr/colorPrimary"
++            android:background="@color/sand"
+             android:elevation="4dp"
+             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+             app:popupTheme="@style/ThemeOverlay.AppCompat.Light" />
+@@ -28,7 +28,8 @@
+         <FrameLayout
+             android:id="@+id/fragmentContainer"
+             android:layout_width="match_parent"
+-            android:layout_height="match_parent" />
++            android:layout_height="match_parent"
++            android:background="@color/background" />
+ 
+     </LinearLayout>
+ 
+@@ -38,6 +39,8 @@
+         android:layout_width="wrap_content"
+         android:layout_height="match_parent"
+         android:layout_gravity="start"
++        app:itemIconTint="@color/sand"
++        app:itemTextColor="@color/text_primary"
+         app:menu="@menu/drawer_menu" />
+ 
+ </androidx.drawerlayout.widget.DrawerLayout>
+\ No newline at end of file

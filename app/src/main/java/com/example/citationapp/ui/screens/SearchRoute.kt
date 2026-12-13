@@ -1,7 +1,8 @@
 package com.example.citationapp.ui.screens
 
-import Quote
-import ZenQuotesClient
+
+import com.example.citationapp.Quote
+import com.example.citationapp.ZenQuotesClient
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
