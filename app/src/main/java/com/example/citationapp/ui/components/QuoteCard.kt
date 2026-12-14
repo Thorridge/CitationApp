@@ -22,10 +22,13 @@ fun QuoteCard(
     text: String,
     author: String,
     isFavorite: Boolean = false,
-    onFavoriteClick: () -> Unit = {}
+    onFavoriteClick: () -> Unit = {},
+    onClick: () -> Unit = {}          // clic sur toute la carte (pour ouvrir le détail)
 ) {
     Card(
-        modifier = Modifier.fillMaxWidth(),
+    modifier = Modifier
+        .fillMaxWidth()
+        .clickable(onClick = onClick),   // toute la carte réagit au clic
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
@@ -74,7 +77,8 @@ fun QuoteCard(
                 } else {
                     "Ajouter aux favoris"
                 },
-                tint = FavoriteGold,
+                // Doré si favori, gris sinon : le bouton reflète son état
+                tint = if (isFavorite) FavoriteGold else MaterialTheme.colorScheme.outline,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .size(28.dp)
@@ -94,8 +98,8 @@ fun QuoteCardLightPreview() {
     CitationAppTheme(darkTheme = false) {
         QuoteCard(
             text = "Connais-toi toi-même.",
-            author = "Socrate",
-            isFavorite = isFavorite,
+            author =  "Socrate",
+            isFavorite = isFavorite,            // on transmet l'info
             onFavoriteClick = {
                 isFavorite = !isFavorite
             }

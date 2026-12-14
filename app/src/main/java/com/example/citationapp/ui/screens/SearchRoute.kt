@@ -11,7 +11,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
 @Composable
-fun SearchRoute() {
+fun SearchRoute(
+    onQuoteClick: (Quote) -> Unit = {}
+
+) {
 
     var quotes by remember {
         mutableStateOf<List<SearchQuote>?>(null)
@@ -80,7 +83,9 @@ fun SearchRoute() {
 
         else -> {
             SearchScreen(
-                quotes = quotes.orEmpty()
+                quotes = quotes.orEmpty(),
+                onQuoteClick = onQuoteClick
+
             )
         }
     }

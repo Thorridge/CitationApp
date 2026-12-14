@@ -1,10 +1,12 @@
 package com.example.citationapp.ui.screens
 
+import android.content.Intent
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -17,8 +19,13 @@ import com.example.citationapp.ui.theme.CitationAppTheme
 fun HomeScreen(
     text: String,
     author: String,
-    onNewQuote: () -> Unit
+    onNewQuote: () -> Unit,
+    isFavorite: Boolean = false,          // la citation est-elle en favori ?
+    onFavoriteClick: () -> Unit = {}      // action quand on clique sur l'étoile
 ) {
+    // La clé du téléphone (pour lancer le partage)
+    val context = LocalContext.current
+
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
 
@@ -51,7 +58,9 @@ fun HomeScreen(
 
             QuoteCard(
                 text = text,
-                author = author
+                author = author,
+                isFavorite = isFavorite,            // on transmet l'info
+                onFavoriteClick = onFavoriteClick   // on transmet l'action
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -60,6 +69,25 @@ fun HomeScreen(
                 onClick = onNewQuote
             ) {
                 Text("Nouvelle Citation")
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+
+            // ===== Bouton PARTAGER (notre fonctionnalité personnelle) =====
+            OutlinedButton(
+                onClick = {
+                    // 1. Préparer le message : "je veux ENVOYER du texte"
+                    val intent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"                                   // c'est du texte
+                        putExtra(Intent.EXTRA_TEXT, "\"$text\" — $author")    // le texte à partager
+                    }
+                    // 2. Android ouvre la liste des applis (WhatsApp, SMS, Gmail...)
+                    context.startActivity(
+                        Intent.createChooser(intent, "Partager la citation")
+                    )
+                }
+            ) {
+                Text("Partager 📤")
             }
         }
     }

@@ -11,6 +11,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.citationapp.ui.components.QuoteCard
 import com.example.citationapp.ui.theme.CitationAppTheme
+import androidx.compose.ui.platform.LocalContext
+import com.example.citationapp.FavoritesStorage
+import com.example.citationapp.Quote
 
 data class SearchQuote(
     val text: String,
@@ -19,10 +22,16 @@ data class SearchQuote(
 
 @Composable
 fun SearchScreen(
-    quotes: List<SearchQuote>
+    quotes: List<SearchQuote>,
+    onQuoteClick: (Quote) -> Unit = {}
+
 ) {
     var authorQuery by rememberSaveable { mutableStateOf("") }
     var keywordQuery by rememberSaveable { mutableStateOf("") }
+    // La clé du téléphone (pour ouvrir le carnet à favoris)
+    val context = LocalContext.current
+    // Les favoris actuels, pour savoir quelles étoiles sont dorées
+    var favorites by remember { mutableStateOf(FavoritesStorage.getAll(context)) }
 
     val filteredQuotes = quotes.filter { quote ->
         quote.author.contains(authorQuery.trim(), ignoreCase = true) &&
@@ -91,9 +100,25 @@ fun SearchScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(filteredQuotes) { quote ->
+                    // On transforme en Quote pour pouvoir utiliser le carnet à favoris
+                    val q = Quote(text = quote.text, author = quote.author)
+
                     QuoteCard(
                         text = quote.text,
-                        author = quote.author
+                        author = quote.author,
+                        // Dorée si la citation est dans les favoris
+                        isFavorite = q in favorites,
+                        onFavoriteClick = {
+                            if (q in favorites) {
+                                FavoritesStorage.remove(context, q)   // retirer
+                            } else {
+                                FavoritesStorage.add(context, q)      // ajouter
+                            }
+                            // Relire les favoris : Compose redessine les étoiles
+                            favorites = FavoritesStorage.getAll(context)
+                        },
+                        onClick = { onQuoteClick(q)
+                        }
                     )
                 }
             }
