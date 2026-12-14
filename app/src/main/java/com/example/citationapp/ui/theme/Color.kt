@@ -2,20 +2,20 @@ package com.example.citationapp.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Notre palette "vieux livre" : bleu nuit + doré + papier crème 📜
+// THEME CLAIR
 
-// ===== THEME CLAIR =====
-val AppBackground = Color(0xFFFBF8F2)     // papier crème (fond)
-val QuoteBackground = Color(0xFFF1EAD9)   // parchemin (cartes)
-val PrimaryPurple = Color(0xFF1F3A5F)     // bleu nuit (boutons, titres)
-val TextPrimary = Color(0xFF2B2B2B)       // encre noire (texte)
-val TextSecondary = Color(0xFF6B6459)     // encre grise (auteur)
-val FavoriteGold = Color(0xFFC9A227)      // doré (étoile favori)
+val AppBackground = Color(0xFFF3F8F4)
+val QuoteBackground = Color(0xFFDDECE1)
+val PrimaryPurple = Color(0xFF2E7D32)
+val TextPrimary = Color(0xFF333333)
+val TextSecondary = Color(0xFF757575)
+val FavoriteGold = Color(0xFFFFC107)
 
-// ===== THEME SOMBRE =====
-val DarkAppBackground = Color(0xFF121826)     // nuit (fond)
-val DarkQuoteBackground = Color(0xFF1E2638)   // bleu sombre (cartes)
-val DarkPrimaryPurple = Color(0xFFE3B65A)     // doré (boutons, titres)
-val DarkTextPrimary = Color(0xFFF2EEE6)       // blanc cassé (texte)
-val DarkTextSecondary = Color(0xFFB8B2A7)     // gris clair (auteur)
-val DarkFavoriteGold = Color(0xFFF2C94C)      // doré lumineux (étoile)
+// THEME SOMBRE
+
+val DarkAppBackground = Color(0xFF141D16)
+val DarkQuoteBackground = Color(0xFF233327)
+val DarkPrimaryPurple = Color(0xFFA5D6A7)
+val DarkTextPrimary = Color(0xFFF0EAF2)
+val DarkTextSecondary = Color(0xFFBDB4C4)
+val DarkFavoriteGold = Color(0xFFFFD54F)
