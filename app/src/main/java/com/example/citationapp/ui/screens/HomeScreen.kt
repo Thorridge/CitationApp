@@ -20,10 +20,10 @@ fun HomeScreen(
     text: String,
     author: String,
     onNewQuote: () -> Unit,
-    isFavorite: Boolean = false,          // la citation est-elle en favori ?
-    onFavoriteClick: () -> Unit = {}      // action quand on clique sur l'étoile
+    isFavorite: Boolean = false,          // Is the quote a favorite?
+    onFavoriteClick: () -> Unit = {}      // Action when clicking the star
 ) {
-    // La clé du téléphone (pour lancer le partage)
+    // Phone context (used to launch sharing)
     val context = LocalContext.current
 
     Scaffold(
@@ -59,8 +59,8 @@ fun HomeScreen(
             QuoteCard(
                 text = text,
                 author = author,
-                isFavorite = isFavorite,            // on transmet l'info
-                onFavoriteClick = onFavoriteClick   // on transmet l'action
+                isFavorite = isFavorite,            // Pass the favorite status
+                onFavoriteClick = onFavoriteClick   // Pass the click action
             )
 
             Spacer(modifier = Modifier.height(24.dp))
@@ -73,15 +73,15 @@ fun HomeScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // ===== Bouton PARTAGER (notre fonctionnalité personnelle) =====
+            // ===== SHARE button (our custom feature) =====
             OutlinedButton(
                 onClick = {
-                    // 1. Préparer le message : "je veux ENVOYER du texte"
+                    // 1. Prepare the message: send text
                     val intent = Intent(Intent.ACTION_SEND).apply {
-                        type = "text/plain"                                   // c'est du texte
-                        putExtra(Intent.EXTRA_TEXT, "\"$text\" — $author")    // le texte à partager
+                        type = "text/plain"                                   // Text content
+                        putExtra(Intent.EXTRA_TEXT, "\"$text\" — $author")    // Text to share
                     }
-                    // 2. Android ouvre la liste des applis (WhatsApp, SMS, Gmail...)
+                    // 2. Android opens the list of apps (WhatsApp, SMS, Gmail...)
                     context.startActivity(
                         Intent.createChooser(intent, "Partager la citation")
                     )

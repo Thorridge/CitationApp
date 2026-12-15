@@ -17,17 +17,17 @@ import com.example.citationapp.Quote
 @Composable
 fun FavoritesScreen(
     onFavoritesChanged: () -> Unit = {},
-    onQuoteClick: (Quote) -> Unit = {}      // clic sur une carte puis ouvrir le détail
+    onQuoteClick: (Quote) -> Unit = {}      // Click on a card to open the details
 
 ) {
-    // La clé du téléphone, version Compose
+    // Phone context, Compose version
     val context = LocalContext.current
 
-    // La liste des favoris, lue dans le carnet à l'ouverture de l'écran
+    // Favorites list, loaded from storage when the screen opens
     var favorites by remember { mutableStateOf(FavoritesStorage.getAll(context)) }
 
     if (favorites.isEmpty()) {
-        // ===== Aucun favori : un message au centre =====
+        // ===== No favorites: display a centered message =====
         Box(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center
@@ -39,22 +39,22 @@ fun FavoritesScreen(
             )
         }
     } else {
-        // ===== La liste qui défile =====
+        // ===== Scrollable list =====
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(16.dp),            // marge autour
-            verticalArrangement = Arrangement.spacedBy(12.dp)  // espace entre les cartes
+            contentPadding = PaddingValues(16.dp),            // Outer padding
+            verticalArrangement = Arrangement.spacedBy(12.dp)  // Space between cards
         ) {
-            // Une QuoteCard pour chaque citation favorite
+            // One QuoteCard for each favorite quote
             items(favorites) { quote ->
                 QuoteCard(
                     text = quote.text,
                     author = quote.author,
-                    isFavorite = true,                 // ici, tout est favori
+                    isFavorite = true,                 // All quotes here are favorites
                     onFavoriteClick = {
-                        // Clic sur l'étoile : retirer du carnet
+                        // Click on the star: remove from storage
                         FavoritesStorage.remove(context, quote)
-                        //et mettre à jour la liste affichée
+                        // Update the displayed list
                         favorites = FavoritesStorage.getAll(context)
                         onFavoritesChanged()
                     },

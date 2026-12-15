@@ -13,7 +13,7 @@ data class CategorizedQuote(
     val category: String
 )
 
-// On lira et écrirera si nécessaire toutes les citations contenus dans le fichier JSON
+// Read and write all quotes stored in the JSON file when necessary
 class QuoteCatalog(private val context: Context){
 
     private val fileQuotes = File(context.filesDir, "Quotes.json")
@@ -43,17 +43,17 @@ class QuoteCatalog(private val context: Context){
     }
 
     fun loadAllQuotesFromJSON(): List<Quote> {
-        val texte = fileQuotes.readText()
-        val tableau = JSONArray(texte)
-        val liste = mutableListOf<Quote>()
-        for (i in 0 until tableau.length()) {
-            val obj = tableau.getJSONObject(i)
+        val text = fileQuotes.readText()
+        val tab = JSONArray(text)
+        val list = mutableListOf<Quote>()
+        for (i in 0 until tab.length()) {
+            val obj = tab.getJSONObject(i)
             val quote = Quote(
                 text = obj.getString("quote"),
                 author = obj.getString("author")
             )
-            liste.add(quote)
+            list.add(quote)
         }
-        return liste
+        return list
     }
 }

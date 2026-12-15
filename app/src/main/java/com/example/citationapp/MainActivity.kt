@@ -25,8 +25,8 @@ class MainActivity : ComponentActivity() {
                 var isRefreshing by remember { mutableStateOf(false) }
                 val context = this@MainActivity
 
-                // La citation affichée est-elle en favori ?
-                // remember(quote) : on recalcule à chaque nouvelle citation
+                // Is the displayed quote a favorite?
+                // remember(quote): recalculate whenever the quote changes
 
                 var isFavorite by remember(quote) {
                     mutableStateOf(
@@ -34,9 +34,9 @@ class MainActivity : ComponentActivity() {
                     )
                 }
 
-                // ===== CITATION DU JOUR : on regarde d'abord notre carnet =====
-                // Si c'est le démarrage (pas un clic sur "Nouvelle Citation")
-                // ET que le carnet contient déjà la citation d'aujourd'hui...
+                // ===== QUOTE OF THE DAY: check local storage first =====
+                // If this is the initial launch (not a click on "Nouvelle Citation")
+                // AND the storage already contains today's quote...
 
                 LaunchedEffect(requestCount) {
                     if (requestCount == 0 && QuoteStorage.isFromToday(context)) {
@@ -56,21 +56,21 @@ class MainActivity : ComponentActivity() {
 
                             override fun onSuccess(result: Quote) {
                                 quote = result
-                                // On écrit la nouvelle citation dans le carnet (avec la date du jour)
+                                // Save the new quote in local storage (with today's date)
                                 QuoteStorage.save(context, result)
                                 isLoading = false
                                 isRefreshing = false
                             }
 
                             override fun onError(result: String) {
-                                // Pas d'internet : on regarde dans le carnet
+                                // No internet connection: check local storage
                                 val saved = QuoteStorage.load(context)
 
                                 if (saved != null) {
-                                    // Le carnet a une ancienne citation : on l'affiche
+                                    // A previously saved quote exists: display it
                                     quote = saved
                                 } else {
-                                    // Le carnet est vide : on affiche l'erreur
+                                    // Storage is empty: display the error
                                     errorMessage = result
                                 }
 
@@ -106,18 +106,18 @@ class MainActivity : ComponentActivity() {
                                         requestCount++
                                     }
                                 },
-                                // L'étoile : dorée si favori, grise sinon
+                                // Star: highlighted if favorite, gray otherwise
                                 isFavorite = isFavorite,
-                                // Clic sur l'étoile : ajouter ou retirer
+                                // Click on the star: add or remove from favorites
                                 onFavoriteClick = {
                                     if (isFavorite) {
                                         FavoritesStorage.remove(context, currentQuote)
                                     } else {
                                         FavoritesStorage.add(context, currentQuote)
                                     }
-                                    isFavorite = !isFavorite   // inverser : oui ➜ non, non ➜ oui
+                                    isFavorite = !isFavorite   // Toggle: true -> false, false -> true
                                 },
-                                // Les favoris ont changé dans l'autre écran : on revérifie l'étoile
+                                // Favorites changed on another screen: update the star
                                 onFavoritesChanged = {
                                     isFavorite = FavoritesStorage.isFavorite(context, currentQuote)
                                 }

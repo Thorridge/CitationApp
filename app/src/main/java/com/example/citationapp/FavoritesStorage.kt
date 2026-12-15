@@ -4,73 +4,73 @@ import android.content.Context
 import org.json.JSONArray
 import org.json.JSONObject
 
-// Carnet des favoris : un seul dans toute l'appli (object = singleton)
-// La liste est rangée dans les SharedPreferences sous forme de texte JSON
+// Favorites storage: a single instance for the entire app (object = singleton)
+// The list is stored in SharedPreferences as JSON text
 object FavoritesStorage {
 
-    private const val PREFS_NAME = "favorites_prefs"   // nom du carnet
-    private const val KEY_LIST = "favorites_list"       // étiquette de la liste
+    private const val PREFS_NAME = "favorites_prefs"   // Storage name
+    private const val KEY_LIST = "favorites_list"       // List key
 
-    // ===== LIRE toute la liste des favoris =====
+    // ===== READ the entire favorites list =====
     fun getAll(context: Context): List<Quote> {
-        // Ouvrir le carnet
-        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        // Lire le texte JSON
-        val json = prefs.getString(KEY_LIST, null)
-        // Rien d'enregistré : liste vide
+        // Open the storage
+        val preferences = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        // Read the JSON text
+        val json = preferences.getString(KEY_LIST, null)
+        // Nothing saved: return an empty list
         if (json == null) return emptyList()
 
-        // Déplier le JSON : texte -> tableau
+        // Parse JSON: text -> array
         val array = JSONArray(json)
-        // Une boîte vide qu'on va remplir
+        // Create an empty list to fill
         val list = mutableListOf<Quote>()
 
-        // Pour chaque case du tableau
+        // For each element in the array
         for (i in 0 until array.length()) {
-            val obj = array.getJSONObject(i)          // prendre la case n° i
+            val obj = array.getJSONObject(i)          // Get element at index i
             list.add(
                 Quote(
-                    text = obj.getString("text"),       // lire le texte
-                    author = obj.getString("author")    // lire l'auteur
+                    text = obj.getString("text"),       // Read the text
+                    author = obj.getString("author")    // Read the author
                 )
             )
         }
         return list
     }
 
-    // ===== ÉCRIRE toute la liste (utilisée seulement ici, d'où private) =====
+    // ===== WRITE the entire list (used only here, hence private) =====
     private fun saveAll(context: Context, list: List<Quote>) {
-        // Plier la liste : liste -> tableau JSON
+        // Convert the list into a JSON array
         val array = JSONArray()
         for (quote in list) {
             val obj = JSONObject()
-            obj.put("text", quote.text)       // écrire le texte
-            obj.put("author", quote.author)   // écrire l'auteur
-            array.put(obj)                    // ajouter la case au tableau
+            obj.put("text", quote.text)       // Write the text
+            obj.put("author", quote.author)   // Write the author
+            array.put(obj)                    // Add the element to the array
         }
-        // Écrire le texte JSON dans le carnet
+        // Save the JSON text in storage
         context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit()
             .putString(KEY_LIST, array.toString())
             .apply()
     }
 
-    // ===== AJOUTER une citation aux favoris =====
+    // ===== ADD a quote to favorites =====
     fun add(context: Context, quote: Quote) {
-        val list = getAll(context).toMutableList()   // lire la liste
-        if (quote !in list) {                        // éviter les doublons
-            list.add(quote)                          // ajouter
-            saveAll(context, list)                   // réécrire
+        val list = getAll(context).toMutableList()   // Read the list
+        if (quote !in list) {                        // Avoid duplicates
+            list.add(quote)                          // Add
+            saveAll(context, list)                   // Save the updated list
         }
     }
 
-    // ===== RETIRER une citation des favoris =====
+    // ===== REMOVE a quote from favorites =====
     fun remove(context: Context, quote: Quote) {
-        val list = getAll(context).toMutableList()   // lire la liste
-        list.remove(quote)                           // retirer
-        saveAll(context, list)                       // réécrire
+        val list = getAll(context).toMutableList()   // Read the list
+        list.remove(quote)                           // Remove
+        saveAll(context, list)                       // Save the updated list
     }
 
-    // ===== Cette citation est-elle en favori ? (étoile pleine ou vide) =====
+    // ===== Is this quote a favorite? (filled or empty star) =====
     fun isFavorite(context: Context, quote: Quote): Boolean {
         return quote in getAll(context)
     }

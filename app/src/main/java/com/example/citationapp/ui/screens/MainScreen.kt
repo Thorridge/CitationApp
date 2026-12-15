@@ -32,21 +32,21 @@ fun MainScreen(
         mutableIntStateOf(0)
     }
 
-    // La citation ouverte en grand (null = aucune)
+    // The quote opened in full view (null = none)
     var selectedQuote by remember { mutableStateOf<Quote?>(null) }
 
-    // Bouton retour ◀️ du téléphone
+    // Phone back button ◀️
     BackHandler(enabled = selectedQuote != null || selectedItem != 0) {
         if (selectedQuote != null) {
-            selectedQuote = null      // Détail --> retour à la liste
+            selectedQuote = null      // Details -> back to the list
         } else {
-            selectedItem = 0          // Recherche/Favoris --< retour à l'Accueil
+            selectedItem = 0          // Search/Favorites -> back to Home
         }
     }
 
     val openedQuote = selectedQuote
     if (openedQuote != null) {
-        // Écran Détail
+        // Detail screen
         DetailScreen(
             quote = openedQuote,
             onBack = { selectedQuote = null }
@@ -73,21 +73,21 @@ fun MainScreen(
                             text = text,
                             author = author,
                             onNewQuote = onNewQuote,
-                            isFavorite = isFavorite,            // on transmet
-                            onFavoriteClick = onFavoriteClick   // on transmet
+                            isFavorite = isFavorite,            // Pass the favorite status
+                            onFavoriteClick = onFavoriteClick   // Pass the click action
                         )
                     }
 
                     1 -> {
                         SearchRoute(
-                            onQuoteClick = { selectedQuote = it }   // ouvrir le détail
+                            onQuoteClick = { selectedQuote = it }   // Open the details
                         )
                     }
 
                     2 -> {
                         FavoritesScreen(
                             onFavoritesChanged = onFavoritesChanged,
-                            onQuoteClick = { selectedQuote = it }   // ouvrir le détail
+                            onQuoteClick = { selectedQuote = it }   // Open the details
                         )
                     }
                 }

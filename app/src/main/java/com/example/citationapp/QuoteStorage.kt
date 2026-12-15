@@ -4,25 +4,28 @@ import android.content.Context
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-//singleton-->il n'existe qu'une seule fois dans l'application.
-//Comme ça, tout le monde lit et écrit dans le même stockage.
+
+// Singleton: only one instance exists in the entire application.
+// This way, everyone reads and writes to the same storage.
 object QuoteStorage {
     private const val PREFS_NAME = "citation_prefs"
     private const val KEY_TEXT = "quote_text"
     private const val KEY_AUTHOR = "quote_author"
     private const val KEY_DATE = "quote_date"
 
-    //donne la date du jour
-    //Elle sert à savoir si la citation enregistrée date d'aujourd'hui.
+    // Returns today's date
+    // Used to check whether the saved quote is from today.
     fun today(): String {
         return SimpleDateFormat("yyyy-MM-dd", Locale.getDefault()).format(Date())
     }
-    //getSharedPreferences: ouvre un carnet rangé dans le téléphone et te le donne
-    //Si le carnet n'existe pas encore, elle le crée automatiquemen
+
+    // getSharedPreferences: opens a storage file on the phone
+    // If the storage file does not exist, it is created automatically
     fun save(context : Context, quote: Quote){
-        // ca sera ranger dans citation_prefs.xml
+        // Stored in citation_prefs.xml
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        //pour ecrir et enrgister
+
+        // Write and save the data
         prefs.edit()
             .putString(KEY_TEXT,quote.text)
             .putString(KEY_AUTHOR,quote.author)
@@ -32,12 +35,14 @@ object QuoteStorage {
 
     fun load(context : Context): Quote?{
         val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-        //Je lis le texte avec getString
+
+        // Read the text using getString
         val text = prefs.getString(KEY_TEXT, null)
         if (text == null) return null
-        //si c null on met Inconnu
-        val autor = prefs.getString(KEY_AUTHOR,"Inconnu") ?:"Inconnu"
-        return Quote(text = text, author = autor)
+
+        // If null, use "Inconnu" as the default value
+        val author = prefs.getString(KEY_AUTHOR,"Inconnu") ?:"Inconnu"
+        return Quote(text = text, author = author)
     }
 
     fun isFromToday(context : Context) : Boolean{

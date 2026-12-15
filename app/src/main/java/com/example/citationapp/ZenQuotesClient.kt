@@ -14,12 +14,13 @@ data class Quote(
     val text: String,
     val author: String
 )
+
 object ZenQuotesClient {
 
     private const val RANDOM_QUOTE_URL = "https://dummyjson.com/quotes/random"
     private const val ALL_QUOTES_URL = "https://dummyjson.com/quotes?limit=0"
 
-    // Thread en arrière-plan pour les requêtes réseau
+    // Background thread for network requests
     private val executor = Executors.newSingleThreadExecutor()
     private val mainHandler = Handler(Looper.getMainLooper())
 
@@ -40,7 +41,7 @@ object ZenQuotesClient {
         fetch(ALL_QUOTES_URL, callback, ::parseQuoteList)
     }
 
-    // DummyJSON : {"id":..., "quote":"...", "author":"..."}
+    // DummyJSON: {"id":..., "quote":"...", "author":"..."}
     private fun parseQuote(response: String): Quote? {
         val obj = JSONObject(response)
         val text = obj.optString("quote", "")
@@ -48,7 +49,7 @@ object ZenQuotesClient {
         return Quote(text = text, author = obj.optString("author", "Inconnu"))
     }
 
-    // DummyJSON : {"quotes":[{...}, {...}], "total":..., ...}
+    // DummyJSON: {"quotes":[{...}, {...}], "total":..., ...}
     private fun parseQuoteList(response: String): List<Quote>? {
         val array = JSONObject(response).getJSONArray("quotes")
         val list = mutableListOf<Quote>()
@@ -86,7 +87,7 @@ object ZenQuotesClient {
 
                 val responseCode = connection.responseCode
 
-                // Redirection : on relance avec la nouvelle URL ET le même parser
+                // Redirect: retry with the new URL and the same parser
                 if (responseCode in listOf(301, 302, 307, 308)) {
                     val location = connection.getHeaderField("Location")
                     if (!location.isNullOrBlank()) {

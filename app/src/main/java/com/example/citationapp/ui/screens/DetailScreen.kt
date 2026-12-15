@@ -16,14 +16,14 @@ import com.example.citationapp.Quote
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DetailScreen(
-    quote: Quote,            // la citation à afficher en grand
-    onBack: () -> Unit       // action du bouton retour
+    quote: Quote,            // The quote to display prominently.
+    onBack: () -> Unit       // Back button action
 ) {
     Scaffold(
         topBar = {
             TopAppBar(
                 title = { Text("Détail") },
-                // Le bouton en haut à gauche
+                // The button in the top-left corner.
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
@@ -43,7 +43,7 @@ fun DetailScreen(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            // La citation, en GRAND
+            // The quote, in LARGE text.
             Text(
                 text = "“${quote.text}”",
                 fontSize = 28.sp,
@@ -54,7 +54,7 @@ fun DetailScreen(
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            // L'auteur
+            // The author
             Text(
                 text = "— ${quote.author}",
                 fontSize = 20.sp,

@@ -65,7 +65,7 @@ fun BottomNavigationBar(
     }
 }
 
-@Preview(name = "Mode clair", showBackground = true)
+@Preview(name = "Light mode", showBackground = true)
 @Composable
 fun BottomNavigationBarLightPreview() {
     CitationAppTheme(darkTheme = false) {
@@ -76,7 +76,7 @@ fun BottomNavigationBarLightPreview() {
     }
 }
 
-@Preview(name = "Mode sombre", showBackground = true)
+@Preview(name = "dark mode", showBackground = true)
 @Composable
 fun BottomNavigationBarDarkPreview() {
     CitationAppTheme(darkTheme = true) {

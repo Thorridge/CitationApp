@@ -28,9 +28,11 @@ fun SearchScreen(
 ) {
     var authorQuery by rememberSaveable { mutableStateOf("") }
     var keywordQuery by rememberSaveable { mutableStateOf("") }
-    // La clé du téléphone (pour ouvrir le carnet à favoris)
+
+    // Phone context (used to access favorites storage)
     val context = LocalContext.current
-    // Les favoris actuels, pour savoir quelles étoiles sont dorées
+
+    // Current favorites, used to determine which stars are highlighted
     var favorites by remember { mutableStateOf(FavoritesStorage.getAll(context)) }
 
     val filteredQuotes = quotes.filter { quote ->
@@ -100,21 +102,21 @@ fun SearchScreen(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 items(filteredQuotes) { quote ->
-                    // On transforme en Quote pour pouvoir utiliser le carnet à favoris
+                    // Convert to Quote to use favorites storage
                     val q = Quote(text = quote.text, author = quote.author)
 
                     QuoteCard(
                         text = quote.text,
                         author = quote.author,
-                        // Dorée si la citation est dans les favoris
+                        // Highlight the star if the quote is in favorites
                         isFavorite = q in favorites,
                         onFavoriteClick = {
                             if (q in favorites) {
-                                FavoritesStorage.remove(context, q)   // retirer
+                                FavoritesStorage.remove(context, q)   // Remove
                             } else {
-                                FavoritesStorage.add(context, q)      // ajouter
+                                FavoritesStorage.add(context, q)      // Add
                             }
-                            // Relire les favoris : Compose redessine les étoiles
+                            // Reload favorites so Compose updates the stars
                             favorites = FavoritesStorage.getAll(context)
                         },
                         onClick = { onQuoteClick(q)

@@ -23,12 +23,12 @@ fun QuoteCard(
     author: String,
     isFavorite: Boolean = false,
     onFavoriteClick: () -> Unit = {},
-    onClick: () -> Unit = {}          // clic sur toute la carte (pour ouvrir le détail)
+    onClick: () -> Unit = {}          // Click anywhere on the card to open the details.)
 ) {
     Card(
     modifier = Modifier
         .fillMaxWidth()
-        .clickable(onClick = onClick),   // toute la carte réagit au clic
+        .clickable(onClick = onClick),   // The entire card is clickable.
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
@@ -77,7 +77,7 @@ fun QuoteCard(
                 } else {
                     "Ajouter aux favoris"
                 },
-                // Doré si favori, gris sinon : le bouton reflète son état
+                // Gold when favorited, gray otherwise: the button reflects its state.
                 tint = if (isFavorite) FavoriteGold else MaterialTheme.colorScheme.outline,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
@@ -87,7 +87,7 @@ fun QuoteCard(
         }
     }
 }
-@Preview(name = "Mode clair", showBackground = true)
+@Preview(name = "Light mode", showBackground = true)
 @Composable
 fun QuoteCardLightPreview() {
 
@@ -99,7 +99,7 @@ fun QuoteCardLightPreview() {
         QuoteCard(
             text = "Connais-toi toi-même.",
             author =  "Socrate",
-            isFavorite = isFavorite,            // on transmet l'info
+            isFavorite = isFavorite,            // We share the information
             onFavoriteClick = {
                 isFavorite = !isFavorite
             }
@@ -107,7 +107,7 @@ fun QuoteCardLightPreview() {
     }
 }
 
-@Preview(name = "Mode sombre", showBackground = true)
+@Preview(name = "Dark mode", showBackground = true)
 @Composable
 fun QuoteCardDarkPreview() {
 
