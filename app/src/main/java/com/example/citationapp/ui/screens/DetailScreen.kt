@@ -17,7 +17,7 @@ import com.example.citationapp.Quote
 @Composable
 fun DetailScreen(
     quote: Quote,            // The quote to display prominently.
-    onBack: () -> Unit       // Back button action
+    onBack: () -> Unit       // Back button action.
 ) {
     Scaffold(
         topBar = {
